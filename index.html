@@ -16,13 +16,13 @@
 <link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/h/gaios.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="preload" as="image" href="img/c/juquinha.webp" imagesrcset="img/c/juquinha-s.webp 400w, img/c/juquinha.webp 640w" imagesizes="(max-width:900px) 44vw, 280px">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <header class="topo" id="topo">
   <nav class="menu menu-e" aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#disponiveis">Disponíveis</a><a href="#coberturas">Coberturas</a></nav>
-  <a class="marca" href="#inicio" aria-label="Gabriel Weigert, início"><img src="img/marca.png" alt="GW, monograma de Gabriel Weigert"></a>
+  <a class="marca" href="#inicio" aria-label="Gabriel Weigert, início"><img src="img/marca.svg" width="1062" height="966" alt="GW, monograma de Gabriel Weigert"></a>
   <nav class="menu menu-d" aria-label="Mais"><a href="#sobre">Sobre</a><a href="#estudio">Onde</a><a class="mc" href="#marcar">Orçamento</a></nav>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
 </header>
@@ -32,33 +32,58 @@
 </div>
 
 <main>
-<section class="hero" id="inicio">
-  <h1 class="sr">Gabriel Weigert, tatuador neotradicional em Curitiba, Paraná</h1>
-  <div class="palco">
-    <div class="lado lado-e">
-      <p class="nome" aria-hidden="true">Gabriel</p>
-      <dl class="ficha" id="fichaRef">
-        <dt>Peça</dt>
-        <dd class="f-t">Gaios-azuis e pêssegos</dd>
-        <dd class="f-s">Coxa</dd>
-      </dl>
-    </div>
-    <figure class="quadro" aria-label="Tatuagens neotradicionais de Gabriel Weigert">
-      <div class="q-janela" id="qJanela">
-        <img src="img/h/gaios.webp" alt="Dois gaios-azuis com pêssegos na coxa, neotradicional colorido" width="1200" height="1500" fetchpriority="high">
-      </div>
-    </figure>
-    <div class="lado lado-d">
-      <p class="nome" aria-hidden="true">Weigert</p>
-      <dl class="ficha" id="fichaPele">
-        <dt>Detalhe</dt>
-        <dd class="f-t">Neotradicional</dd>
-        <dd class="f-s">Colorida</dd>
-      </dl>
-    </div>
+<section class="hero baralho" id="inicio">
+  <div class="b-topo">
+    <p class="b-chapeu">Neotradicional autoral · Curitiba · desde 2013</p>
+    <h1 class="b-nome"><span>Gabriel</span> <span>Weigert</span></h1>
   </div>
-  <div class="hero-base">
-    <p class="frase">Neotradicional autoral · Curitiba</p>
+  <div class="mesa" id="mesa" role="group" aria-label="Cartas com tatuagens de Gabriel Weigert">
+    <button class="ch" type="button" data-i="0" tabindex="-1" aria-label="Dois gaios-azuis com pêssegos na coxa, neotradicional colorido">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/gaios.webp" srcset="img/c/gaios-s.webp 400w, img/c/gaios.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Dois gaios-azuis com pêssegos na coxa, neotradicional colorido" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="1" tabindex="-1" aria-label="Caveira ornamental com rosa, tatuagem premiada">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/caveira.webp" srcset="img/c/caveira-s.webp 400w, img/c/caveira.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Caveira ornamental com rosa, tatuagem premiada" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="2" tabindex="-1" aria-label="Calopsita com lírios no ombro, homenagem a um pet">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/juquinha.webp" srcset="img/c/juquinha-s.webp 400w, img/c/juquinha.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Calopsita com lírios no ombro, homenagem a um pet" width="640" height="800" fetchpriority="high"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="3" tabindex="-1" aria-label="Leopardo com flores na coxa, preto e cinza">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/leopardo.webp" srcset="img/c/leopardo-s.webp 400w, img/c/leopardo.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Leopardo com flores na coxa, preto e cinza" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="4" tabindex="-1" aria-label="Fera com punhal e sol vermelho no antebraço">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/fera.webp" srcset="img/c/fera-s.webp 400w, img/c/fera.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Fera com punhal e sol vermelho no antebraço" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="5" tabindex="-1" aria-label="Retrato feminino ornamental na panturrilha">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/retrato.webp" srcset="img/c/retrato-s.webp 400w, img/c/retrato.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Retrato feminino ornamental na panturrilha" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+    <button class="ch" type="button" data-i="6" tabindex="-1" aria-label="Espantalho neotradicional na perna, premiado">
+      <span class="ch-in">
+        <span class="ch-face"><span class="ch-papel"><span class="ch-linha"><img src="img/c/espantalho.webp" srcset="img/c/espantalho-s.webp 400w, img/c/espantalho.webp 640w" sizes="(max-width:900px) 44vw, 280px" alt="Espantalho neotradicional na perna, premiado" width="640" height="800"></span></span></span>
+        <span class="ch-verso" aria-hidden="true"><span class="ch-vl"><img src="img/marca-cor.svg" alt="" width="1062" height="966"></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="b-base">
+    <p class="b-mote">“Crie, não copie!”</p>
+    <div class="b-leg" id="bLeg" aria-live="polite"><p class="b-t">Juquinha, a calopsita</p><p class="b-s">Homenagem a um pet · Neotradicional</p></div>
     <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
   </div>
 </section>
@@ -109,7 +134,7 @@
     <h2>Gabriel Weigert</h2>
   </div>
   <div class="sobre-in">
-    <figure class="s-foto rev"><img src="img/sobre.webp" alt="Troféu de 2º lugar na categoria Neo Tradicional" width="900" height="1200"></figure>
+    <figure class="s-foto rev"><img src="img/sobre.webp" alt="Gabriel Weigert, de boné e barba, numa convenção de tatuagem" width="900" height="1200"></figure>
     <div class="s-txt">
       <p class="rev">Tatuador em Curitiba há 13 anos, especializado em neotradicional: o estilo que pega a tatuagem tradicional e soma a estética Art Nouveau, Art Déco e a arte japonesa, com contorno marcante, ornamento e cor com profundidade.</p>
       <p class="rev">Também faz preto e cinza, blackwork e coberturas. Os desenhos são autorais, muitos feitos no freehand, direto na pele.</p>
@@ -184,7 +209,7 @@
   <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
 </div>
 
-<script src="js/obras.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/obras.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

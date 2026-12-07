@@ -2,39 +2,70 @@
   var d = document, WA = '554199684986';
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: da pele à obra inteira, com a ficha de museu ----------
-     Cada obra abre num close (o rosto da peça) e afasta até inteira em ~1,3 s.
-     Ciclo de 5 s. Só transform/opacity. */
-  var hero = d.getElementById('inicio');
-  var OBRAS_H = [{"n": "gaios", "f": [0.45, 0.3], "z": 2.6, "alt": "Dois gaios-azuis com pêssegos na coxa, neotradicional colorido", "ref": ["Gaios-azuis e pêssegos", "Coxa"], "pele": ["Neotradicional", "Colorida"]}, {"n": "caveira", "f": [0.55, 0.4], "z": 2.8, "alt": "Caveira ornamental com rosa, tatuagem premiada", "ref": ["Caveira com rosa", "2º lugar Neo Trad, Tattoo Citi"], "pele": ["Premiada", "Primeiro prêmio em convenção"]}, {"n": "juquinha", "f": [0.5, 0.3], "z": 2.8, "alt": "Calopsita com lírios no ombro, homenagem a um pet", "ref": ["Juquinha, a calopsita", "Homenagem a um pet"], "pele": ["Neotradicional", "Ombro"]}, {"n": "leopardo", "f": [0.5, 0.35], "z": 2.8, "alt": "Leopardo com flores na coxa, preto e cinza", "ref": ["Leopardo", "Coxa"], "pele": ["Preto e cinza", "Neotrad também sem cor"]}, {"n": "fera", "f": [0.5, 0.5], "z": 2.8, "alt": "Fera com punhal e sol vermelho no antebraço", "ref": ["Fera e punhal", "Uma das artes mais reconhecidas"], "pele": ["Neotradicional", "Cores sólidas"]}, {"n": "retrato", "f": [0.45, 0.42], "z": 2.8, "alt": "Retrato feminino ornamental na panturrilha", "ref": ["Retrato ornamental", "Top 7 Neo Trad, Peleia Ink"], "pele": ["Neotradicional", "Panturrilha"]}, {"n": "espantalho", "f": [0.5, 0.32], "z": 2.8, "alt": "Espantalho neotradicional na perna, premiado", "ref": ["Espantalho", "1º lugar Neo Trad, Caiçara Tattoo Fest"], "pele": ["Premiada", "Destaque na Storm Ink"]}];
-  var CICLO = 5000, ZOOM = 1300, EASE = 'cubic-bezier(.2,.75,.1,1)';
-  var jan = d.getElementById('qJanela'), fR = d.getElementById('fichaRef'), fP = d.getElementById('fichaPele');
-  OBRAS_H.forEach(function (o) { var im = new Image(); im.src = 'img/h/' + o.n + '.webp'; o.im = im; });
-  function ficha(el, v) {
-    el.classList.add('troca');
-    setTimeout(function () { el.querySelector('.f-t').textContent = v[0]; el.querySelector('.f-s').textContent = v[1]; el.classList.remove('troca'); }, 300);
+  /* ---------- hero: cartas de flash em leque, embaralham sozinhas ---------- */
+  var hero = d.getElementById('inicio'), mesa = d.getElementById('mesa'), leg = d.getElementById('bLeg');
+  var HC = [{"t": "Gaios-azuis e pêssegos", "s": "Coxa · Neotradicional"}, {"t": "Caveira com rosa", "s": "2º lugar Neo Trad, Tattoo Citi · Premiada"}, {"t": "Juquinha, a calopsita", "s": "Homenagem a um pet · Neotradicional"}, {"t": "Leopardo", "s": "Coxa · Preto e cinza"}, {"t": "Fera e punhal", "s": "Uma das artes mais reconhecidas · Neotradicional"}, {"t": "Retrato ornamental", "s": "Top 7 Neo Trad, Peleia Ink · Neotradicional"}, {"t": "Espantalho", "s": "1º lugar Neo Trad, Caiçara Tattoo Fest · Premiada"}];
+  var cartas = [].slice.call(mesa.querySelectorAll('.ch'));
+  var ordem = cartas.map(function (_, i) { return i; }); // ordem[k] = carta no slot k-2
+  var CICLO = 4600, vis = true;
+  function cel() { return innerWidth <= 900 && innerWidth < innerHeight; }
+  function pose(p) {
+    var cw = mesa.querySelector('.ch').offsetWidth, m = cel();
+    var lim = m ? 1 : 2, ap = Math.abs(p);
+    var sx = cw * (m ? .4 : .3), rot = p * (m ? 10 : 7), y = ap * ap * (m ? 9 : 14);
+    var x = p * sx, s = p === 0 ? 1 : (m ? .86 : .9), op = ap <= lim ? 1 : 0;
+    if (ap > lim) { x = Math.sign(p) * sx * (lim + .9); rot = Math.sign(p) * (lim + 1) * (m ? 10 : 7); y = (lim + 1) * (lim + 1) * 14; }
+    return { t: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot + 'deg) scale(' + s + ')', op: op, z: 20 - ap };
   }
-  function abrir(i, primeira) {
-    var o = OBRAS_H[i], im = jan.querySelector('img:last-child');
-    if (!primeira) {
-      im = d.createElement('img'); im.src = o.im.src; im.alt = o.alt; im.width = 1200; im.height = 1500;
-      jan.appendChild(im);
-      var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
-      setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 450);
-      ficha(fR, o.ref); ficha(fP, o.pele);
-    }
-    im.style.transformOrigin = (o.f[0] * 100) + '% ' + (o.f[1] * 100) + '%';
-    im.animate([{ transform: 'scale(' + o.z + ')', opacity: 0 }, { opacity: 1, offset: .16 }, { transform: 'scale(1)', opacity: 1 }],
-      { duration: ZOOM, easing: EASE, fill: 'both' });
-    im.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }], { duration: CICLO - ZOOM, delay: ZOOM, easing: 'linear', fill: 'forwards' });
+  function por(el, p, atraso) {
+    var q = pose(p);
+    el.style.transitionDelay = (atraso || 0) + 'ms';
+    el.querySelector('.ch-in').style.transitionDelay = (atraso || 0) + 'ms';
+    el.style.transform = q.t; el.style.opacity = q.op; el.style.zIndex = q.z;
+    el.classList.toggle('virada', q.op === 0);
+    el.dataset.p = p;
   }
-  if (!reduz) {
-    var atual = 0, vis = true;
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(jan);
-    abrir(0, true);
-    setInterval(function () { if (!vis || d.hidden) return; atual = (atual + 1) % OBRAS_H.length; abrir(atual); }, CICLO);
+  function legenda(i, primeira) {
+    var o = HC[i];
+    if (primeira) return;
+    leg.classList.add('troca');
+    setTimeout(function () { leg.querySelector('.b-t').textContent = o.t; leg.querySelector('.b-s').textContent = o.s; leg.classList.remove('troca'); }, 330);
   }
-  requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
+  function layout(atr) {
+    var n = ordem.length;
+    ordem.forEach(function (ci, k) { var p = k - 2; if (p > 3) p = 3; por(cartas[ci], p, atr ? atr(k) : 0); });
+  }
+  // partida: tudo empilhado e virado no centro, depois distribui
+  cartas.forEach(function (el) { el.classList.add('sem', 'virada'); el.style.transform = 'translate(0,60px) rotate(0deg) scale(.82)'; el.style.opacity = 0; });
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      hero.classList.add('pronto');
+      cartas.forEach(function (el) { el.classList.remove('sem'); });
+      layout(function (k) { return 80 + Math.abs(k - 2) * 110; });
+    });
+  });
+  function avancar() {
+    var sai = ordem.shift(); ordem.push(sai);
+    var el = cartas[sai];
+    por(el, -3, 0);                              // a da ponta esquerda sai e some
+    ordem.forEach(function (ci, k) { if (ci !== sai) { var p = k - 2; if (p > 3) p = 3; por(cartas[ci], p, 0); } });
+    setTimeout(function () {                      // volta para o fim do baralho, virada
+      el.classList.add('sem'); por(el, 3, 0); void el.offsetWidth; el.classList.remove('sem');
+    }, 1000);
+    legenda(ordem[2]);
+  }
+  function irPara(ci) {
+    var k = ordem.indexOf(ci) - 2; if (k <= 0) return;
+    var i = 0; (function passo() { avancar(); if (++i < k) setTimeout(passo, 420); })();
+  }
+  mesa.addEventListener('click', function (ev) { var c = ev.target.closest('.ch'); if (c) { relogio(); irPara(+c.dataset.i); } });
+  var tm;
+  function relogio() { clearInterval(tm); tm = setInterval(function () { if (!vis || d.hidden) return; avancar(); }, CICLO); }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(mesa);
+    relogio();
+  }
+  var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { cartas.forEach(function (el) { el.classList.add('sem'); }); layout(); requestAnimationFrame(function () { cartas.forEach(function (el) { el.classList.remove('sem'); }); }); }, 120); });
 
   /* ---------- topo e gaveta ---------- */
   var topo = d.getElementById('topo'), gav = d.getElementById('gaveta'), burger = d.getElementById('burger');
