@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .topo{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
   height:68px;padding:0 var(--g);transition:background .3s var(--ease),border-color .3s var(--ease);border-bottom:1px solid transparent}
 .topo.solido{background:var(--topo);border-bottom-color:var(--linha)}
-.marca{display:block;line-height:0;text-decoration:none}.marca img{height:50px;width:auto;display:block}
+.marca{display:block;line-height:0;text-decoration:none}.marca img{height:58px;width:auto;display:block}
 .menu{display:flex;gap:28px;align-items:center}
 .menu-d{justify-content:flex-end}
 .menu a{font:500 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--cinza);transition:color .3s var(--ease)}
@@ -196,7 +196,7 @@ h3{margin:0;font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif)}
   .menu{display:none}
   .burger{display:block}
   .topo{grid-template-columns:44px 1fr 44px}
-  .marca{grid-column:2;justify-self:center}.marca img{height:42px}
+  .marca{grid-column:2;justify-self:center}.marca img{height:48px}
   .palco{grid-template-columns:1fr 1fr;gap:18px 14px}
   .quadro{grid-column:1/-1;grid-row:2;justify-self:center}
   .lado{display:contents}
@@ -353,7 +353,7 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 .ch-vl{--r:16px;--o:0px;position:absolute;inset:10px;background:
   radial-gradient(circle at 50% 46%,rgba(224,137,44,.16),transparent 62%),#100e0d;outline:1px solid rgba(224,137,44,.55);outline-offset:-7px;
   display:grid;place-items:center}
-.ch-vl img{width:62%;height:auto}
+.ch-vl img{width:80%;height:auto}
 .ch:focus-visible{outline:2px solid var(--verm2);outline-offset:6px}
 
 @media (max-width:900px){
